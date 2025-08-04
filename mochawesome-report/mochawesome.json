@@ -1,0 +1,177 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 4,
+    "pending": 1,
+    "failures": 0,
+    "start": "2025-08-03T13:33:41.242Z",
+    "end": "2025-08-03T13:33:42.421Z",
+    "duration": 1179,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 20,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "b88ae278-dc20-482f-8ed1-a6f777f72f1a",
+      "title": "",
+      "fullFile": "/Users/Kamal/Desktop/QA/Tugas/Tugas7/test/materi/TestgetUser.js",
+      "file": "/test/materi/TestgetUser.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "1b82c3e8-b1c3-4a5c-9999-2c645b46728a",
+          "title": "Get List User",
+          "fullFile": "/Users/Kamal/Desktop/QA/Tugas/Tugas7/test/materi/TestgetUser.js",
+          "file": "/test/materi/TestgetUser.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Get User with id 2 should be succsess",
+              "fullTitle": "Get List User Get User with id 2 should be succsess",
+              "timedOut": false,
+              "duration": 243,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// test-case untuk user id 2 menggunakan Method GET\n    const response = await fetch(\"https://reqres.in/api/users/2\"); //mulai untuk nge-hit url apa\n    const responAPI = await response.json(); //ini variabel (data) dan ini opsional jika ingin melihat respon dari test seperti test di postman\n    // console.log(responAPI); //untuk mencentak/print dari variabel data , jika sudah tidak gunakan dalam debug bisa di hapus\n    // assert bawaan dari node.js \n    // assert.strictEqual(response.status, 200); \n    // assert.strictEqual(responAPI.data.first_name,\"Janet\"); //berguna untuk request Method POST \n    // assert chai\n    expect(response.status).to.equal(200)\n    expect(responAPI.data.first_name).to.include (\"Janet\")",
+              "err": {},
+              "uuid": "7b389f78-bc37-424e-ab01-1e17952b0b6e",
+              "parentUUID": "1b82c3e8-b1c3-4a5c-9999-2c645b46728a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Create New POST, should be success",
+              "fullTitle": "Get List User Create New POST, should be success",
+              "timedOut": false,
+              "duration": 250,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "//test-case untuk create user menggunakan method POST\n       const response = await fetch(\"https://reqres.in/api/users\", { //ini ada untuk hit ke url mana\n       method: \"POST\", // yang dimana method post menggunakan header\n         headers: { // header seperti yg ada di postman\n        \"x-api-key\": \"reqres-free-v1\", // didapatkan dari API reqres\n        \"Content-Type\": \"application/json\", // ini adalah bawaan contoh seperti dipostman\n       },\n           body: JSON.stringify({ //requset body yg ini dibuat\n           name: \"kamal\",\n           job: \"leader\",\n            }),\n       });\n           const data = await response.json(); //menyimpan respon json dalam variabel data\n           // console.log(data); //ini untuk mencentak hasil dari variabel data//bisa di hapus jika sudah melihat debug\n           const waktu = new Date (); // berikut unutk menabahkan timestamp atau waktu pada test dan menggunakan method date\n           waktu.getFullYear(); // variabel waktu untuk mendapatkan timestamp\n           // console.log(\"Dibuat\",\"Jam\",waktu.getHours(),\"Menit\",waktu.getMinutes(),\"Tahun\",waktu.getFullYear()); // hasil print dari varibel waktu\n    \n           expect( response.status).to.equal(201); //cek respon dari hit API\n           expect(data.name).to.include(\"kamal\"); //cek respon dari request\n           expect(data.creatdAt).to.include(waktu.getFullYear);",
+              "err": {},
+              "uuid": "c704934f-f941-42ec-882a-f6a9300c611e",
+              "parentUUID": "1b82c3e8-b1c3-4a5c-9999-2c645b46728a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Create New PUT, should be success",
+              "fullTitle": "Get List User Create New PUT, should be success",
+              "timedOut": false,
+              "duration": 439,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "//test-case untuk create user menggunakan method PUT dan jika di tambahkan \"only\" untuk test-case nya dijalankan hanya ini saja\n       const response = await fetch(\"https://reqres.in/api/users/2\", { //ini ada untuk hit ke url mana\n       method: \"PUT\", // yang dimana method post menggunakan header\n         headers: { // header seperti yg ada di postman\n        \"x-api-key\": \"reqres-free-v1\", // didapatkan dari API reqres\n        \"Content-Type\": \"application/json\", // ini adalah bawaan contoh seperti dipostman\n       },\n           body: JSON.stringify({\n           name: \"kamal\",\n           job: \"qa\",\n            }),\n       });\n           const data = await response.json(); //menyimpan respon json dalam variabel data\n           // console.log(data); //ini untuk mencentak hasil dari variabel data//bisa di hapus jika sudah melihat debug\n           \n           const waktu = new Date (); // berikut unutk menabahkan timestamp atau waktu pada test dan menggunakan method date\n           waktu.getFullYear(); // variabel waktu untuk mendapatkan timestamp\n           // console.log(\"Update\",\"Jam\",waktu.getHours(),\"Menit\",waktu.getMinutes(),\"Tahun\",waktu.getFullYear());\n           expect( response.status).to.equal(200);\n           expect(data.name).to.include(\"kamal\");\n           expect(data.job).to.include(\"qa\");\n           expect(data.creatdAt).to.include(waktu.getFullYear);",
+              "err": {},
+              "uuid": "365a7248-986b-400c-8a15-66eae6f0ced5",
+              "parentUUID": "1b82c3e8-b1c3-4a5c-9999-2c645b46728a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should delete the user and return 401 status",
+              "fullTitle": "Get List User should delete the user and return 401 status",
+              "timedOut": false,
+              "duration": 240,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(\"https://reqres.in/api/users/2\", {\nmethod: \"DELETE\"\n});\n\nexpect(response.status).to.equal(401);",
+              "err": {},
+              "uuid": "62ed7b9e-0be3-4e99-b760-8056358ed8bb",
+              "parentUUID": "1b82c3e8-b1c3-4a5c-9999-2c645b46728a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "validate json schema",
+              "fullTitle": "Get List User validate json schema",
+              "timedOut": false,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "9b812cb8-0f00-46bb-b33e-cdfd7f291a2c",
+              "parentUUID": "1b82c3e8-b1c3-4a5c-9999-2c645b46728a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "7b389f78-bc37-424e-ab01-1e17952b0b6e",
+            "c704934f-f941-42ec-882a-f6a9300c611e",
+            "365a7248-986b-400c-8a15-66eae6f0ced5",
+            "62ed7b9e-0be3-4e99-b760-8056358ed8bb"
+          ],
+          "failures": [],
+          "pending": [
+            "9b812cb8-0f00-46bb-b33e-cdfd7f291a2c"
+          ],
+          "skipped": [],
+          "duration": 1172,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.2.0"
+    }
+  }
+}
